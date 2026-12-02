@@ -113,3 +113,16 @@ while true; do
         * ) echo "Please answer yes or no.";;
     esac
 done
+
+echo
+echo The setup is complete. Please disconnect any UPSs from the system prior to the reboot, then you may reconnect them.
+echo
+echo Reboot now?
+while true; do
+    read -p "Reboot now? (y/n): " yn
+    case $yn in
+        [Yy]* ) sudo reboot; break;;
+        [Nn]* ) echo "You can reboot later with: sudo reboot"; exit;;
+        * ) echo "Please answer yes or no.";;
+    esac
+done
