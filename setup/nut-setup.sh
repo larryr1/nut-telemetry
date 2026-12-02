@@ -74,5 +74,42 @@ HandleLidSwitch=ignore
 HandleLidSwitchExternalPower=ignore
 HandleLidSwitchDocked=ignore" | sudo tee /etc/systemd/logind.conf.d/99-power.conf > /dev/null
 
+echo Creating systemd service for status reporting to central server
+echo - writing /etc/systemd/system/report-ups.service
+sudo tee /etc/systemd/system/report-ups.service > /dev/null << EOF
+[Unit]
+Description=NUT Status Reporter
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/report-ups/report-ups.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+echo Setting up report-ups application
+echo - copying files to /opt/report-ups
+sudo mkdir -p /opt/report-ups
+sudo cp -r report-ups/* /opt/report-ups/
+echo - installing python3
+sudo apt install -y python3-pip
+echo - creating virtual environment
+sudo python3 -m venv /opt/report-ups/venv
+echo - installing requirements
+sudo /opt/report-ups/venv/bin/pip install -r /opt/report-ups/requirements.txt
+echo - enabling report-ups service
+sudo systemctl enable --now report-ups.service
+
 echo
 echo The system has been configured and is ready for UPSs to be added. Would you like to start the UPS import wizard now?
+while true; do
+    read -p "Start the wizard? (y/n): " yn
+    case $yn in
+        [Yy]* ) sudo /opt/report-ups/venv/bin/python3 /opt/report-ups/import-ups.py; break;;
+        [Nn]* ) echo "You can run the wizard later with: sudo /opt/report-ups/venv/bin/python3 /opt/report-ups/import-ups.py"; exit;;
+        * ) echo "Please answer yes or no.";;
+    esac
+done
