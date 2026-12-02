@@ -94,6 +94,10 @@ echo Setting up report-ups application
 echo - copying files to /opt/report-ups
 sudo mkdir -p /opt/report-ups
 sudo cp -r report-ups/* /opt/report-ups/
+echo - copying the sample .env file to /opt/report-ups/.env
+sudo cp report-ups/.env.sample /opt/report-ups/.env
+echo - setting permissions
+sudo chown -R root:root /opt/report-ups
 echo - installing python3
 sudo apt install -y python3-pip
 echo - creating virtual environment
