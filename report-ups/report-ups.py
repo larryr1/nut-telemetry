@@ -50,10 +50,14 @@ def do_report(nut_host, nut_port):
 report_server_url = getenv('REPORT_SERVER_TELEMETRY_URL')
 
 while True:
-  report_body = do_report(nut_host, nut_port)
-  response = requests.post(report_server_url, json=report_body)
-  if response.status_code == 200:
-    print("Report sent successfully.")
-  else:
-    print(f"Failed to send report. Status code: {response.status_code}, Response: {response.text}")
+  try:
+    report_body = do_report(nut_host, nut_port)
+    response = requests.post(report_server_url, json=report_body)
+    if response.status_code == 200:
+      print("Report sent successfully.")
+    else:
+      print(f"Failed to send report. Status code: {response.status_code}, Response: {response.text}")
+  except Exception as e:
+    print(f"An error occurred: {e}")
+    
   time.sleep(int(getenv('WAIT_TIME', 15)))

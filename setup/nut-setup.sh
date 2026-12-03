@@ -108,6 +108,11 @@ echo - enabling report-ups service
 sudo systemctl enable --now report-ups.service
 
 echo
+echo The Nano editor will be opened. Please configure it as needed for your environment. The most important setting is the REPORT_SERVER_TELEMETRY_URL, which should be set to the URL of the central server that will receive the UPS telemetry data.
+echo Exit and save the file with Ctrl+X, then Y, then Enter when you are done.
+sudo nano /opt/report-ups/.env
+
+echo
 echo The system has been configured and is ready for UPSs to be added. Would you like to start the UPS import wizard now?
 while true; do
     read -p "Start the wizard? (y/n): " yn
