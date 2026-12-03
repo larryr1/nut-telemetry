@@ -83,7 +83,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /opt/report-ups/report-ups.py
+ExecStart=/opt/report-ups/venv/bin/python /opt/report-ups/report-ups.py
 Restart=always
 
 [Install]
