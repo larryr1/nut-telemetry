@@ -9,17 +9,15 @@ if ! command -v sudo >/dev/null 2>&1; then
     exit 1
 fi
 
-echo Installing desktop environment
-sudo apt install -y xfce4 lightdm xfce4-terminal mousepad network-manager
-
-echo Installing UFW
-sudo apt install -y ufw
+echo Installing desktop environment, utilities, python3, pip, ufw, and nut-client+nut-server. Please wait. This will take several minutes depending on your internet connection.
+sleep 3
+sudo apt-get install -y xfce4 lightdm xfce4-terminal mousepad network-manager python3-pip python3.13-venv ufw
+sleep 3
+echo Installing Network UPS Tools \(NUT\) client and server
+sudo apt-get install -y --no-install-recommends nut-server nut-client
 
 echo Allowing SSH on the firewall
 sudo /sbin/ufw allow ssh
-
-echo Installing Network UPS Tools \(NUT\) client and server
-sudo apt install -y --no-install-recommends nut-server nut-client
 
 echo Disabling NUT shutdown system
 echo - setting MODE=none to MODE=neserver
@@ -98,8 +96,6 @@ echo - copying the sample .env file to /opt/report-ups/.env
 sudo cp report-ups/.env.sample /opt/report-ups/.env
 echo - setting permissions
 sudo chown -R root:root /opt/report-ups
-echo - installing python3 and python3.13-venv
-sudo apt install -y python3-pip python3.13-venv
 echo - creating virtual environment
 sudo python3 -m venv /opt/report-ups/venv
 echo - installing requirements
