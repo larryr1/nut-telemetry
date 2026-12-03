@@ -98,8 +98,8 @@ echo - copying the sample .env file to /opt/report-ups/.env
 sudo cp report-ups/.env.sample /opt/report-ups/.env
 echo - setting permissions
 sudo chown -R root:root /opt/report-ups
-echo - installing python3
-sudo apt install -y python3-pip
+echo - installing python3 and python3.13-venv
+sudo apt install -y python3-pip python3.13-venv
 echo - creating virtual environment
 sudo python3 -m venv /opt/report-ups/venv
 echo - installing requirements
